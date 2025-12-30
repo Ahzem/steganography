@@ -1,0 +1,193 @@
+{
+	"info": {
+		"_postman_id": "steganography-api-collection",
+		"name": "Steganography API",
+		"description": "Collection for testing the Secure Steganography Service",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/health",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"health"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Hide Secret (No Password)",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "image",
+							"type": "file",
+							"src": [],
+							"description": "Select an image file (JPEG, PNG, or WebP)"
+						},
+						{
+							"key": "message",
+							"value": "This is a secret message without password",
+							"type": "text",
+							"description": "Secret message to hide in the image"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/stego/hide",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"stego",
+						"hide"
+					]
+				},
+				"description": "Hide a secret message in an image without password protection"
+			},
+			"response": []
+		},
+		{
+			"name": "Hide Secret (With Password)",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "image",
+							"type": "file",
+							"src": [],
+							"description": "Select an image file (JPEG, PNG, or WebP)"
+						},
+						{
+							"key": "message",
+							"value": "This is a secret message with password protection",
+							"type": "text",
+							"description": "Secret message to hide in the image"
+						},
+						{
+							"key": "password",
+							"value": "mySecretPassword123",
+							"type": "text",
+							"description": "Password for encryption (optional)"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/stego/hide",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"stego",
+						"hide"
+					]
+				},
+				"description": "Hide a secret message in an image with password encryption"
+			},
+			"response": []
+		},
+		{
+			"name": "Reveal Secret (No Password)",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "image",
+							"type": "file",
+							"src": [],
+							"description": "Select an encoded image file"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/stego/reveal",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"stego",
+						"reveal"
+					]
+				},
+				"description": "Extract a secret message from an image (no password required)"
+			},
+			"response": []
+		},
+		{
+			"name": "Reveal Secret (With Password)",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "image",
+							"type": "file",
+							"src": [],
+							"description": "Select an encrypted image file"
+						},
+						{
+							"key": "password",
+							"value": "mySecretPassword123",
+							"type": "text",
+							"description": "Password used during encoding"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/stego/reveal",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"stego",
+						"reveal"
+					]
+				},
+				"description": "Extract a secret message from an encrypted image using password"
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	]
+}
+
